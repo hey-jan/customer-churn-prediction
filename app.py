@@ -81,7 +81,7 @@ st.markdown("""
         padding: 15px 15px;
         border-radius: 0px;
         text-align: center;
-        border: 2px solid #888888;
+        border: none;
         margin-top: 16px;
         height: 100%;
     }
