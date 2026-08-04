@@ -322,9 +322,9 @@ with tab3:
     st.markdown("""
     This application is powered by the **IBM Telco Customer Churn Dataset**, a publicly available benchmark dataset heavily utilized for enterprise customer retention analysis and predictive modeling.
     
-    * 👉 **Official Kaggle Repository:** [IBM Telco Customer Churn](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)
-    * 📊 **Loaded Records:** 7,032 validated customer profiles (missing charges cleaned)
-    * 🔍 **Usage:** Scroll and sort through the interactive table below to audit raw features, or export the data directly.
+    * **Official Kaggle Repository:** [IBM Telco Customer Churn](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)
+    * **Loaded Records:** 7,032 validated customer profiles (missing charges cleaned)
+    * **Usage:** Scroll and sort through the interactive table below to audit raw features, or export the data directly.
     """)
     
     st.write("")
