@@ -354,16 +354,33 @@ with tab3:
         filtered_df = filtered_df[filtered_df['Churn'] == 'No']
         
     st.write(f"Displaying **{len(filtered_df):,}** records:")
-    styled_df = filtered_df.style.set_table_styles([
-        {'selector': 'th', 'props': [
-            ('background-color', '#000000'),
-            ('color', '#FFFFFF'),
-            ('font-weight', '700'),
-            ('border', '1px solid #333333'),
-            ('text-transform', 'uppercase')
-        ]}
-    ])
-    st.dataframe(styled_df, use_container_width=True, height=450)
+    
+    fig_table = go.Figure(data=[go.Table(
+        header=dict(
+            values=[f"<b>{col.upper()}</b>" for col in filtered_df.columns],
+            fill_color='#000000',
+            font=dict(color='#FFFFFF', size=13, family="Inter"),
+            align='left',
+            height=38,
+            line_color='#333333',
+            line_width=1
+        ),
+        cells=dict(
+            values=[filtered_df[col] for col in filtered_df.columns],
+            fill_color='#FFFFFF',
+            font=dict(color='#000000', size=12, family="Inter"),
+            align='left',
+            height=28,
+            line_color='#E0E0E0',
+            line_width=1
+        )
+    )])
+    fig_table.update_layout(
+        margin=dict(l=0, r=0, t=0, b=0),
+        height=450,
+        paper_bgcolor="white"
+    )
+    st.plotly_chart(fig_table, use_container_width=True)
     
     st.write("")
     dl_c1, dl_c2, dl_c3 = st.columns([1, 1, 2])
