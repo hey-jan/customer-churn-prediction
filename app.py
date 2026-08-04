@@ -56,7 +56,7 @@ st.markdown("""
         border: 2px solid #000000 !important;
         padding: 20px 24px !important;
     }
-    .stButton>button {
+    .stButton>button, .stDownloadButton>button {
         background-color: #000000;
         color: #FFFFFF;
         border-radius: 0px;
@@ -70,7 +70,7 @@ st.markdown("""
         transition: all 0.2s ease;
         margin-top: 16px;
     }
-    .stButton>button:hover {
+    .stButton>button:hover, .stDownloadButton>button:hover {
         background-color: #000000;
         color: #FFFFFF;
         border: 2px solid #000000;
@@ -160,7 +160,7 @@ def load_raw_data():
 rf_model, scaler, feature_columns = load_models()
 df_raw = load_raw_data()
 
-tab1, tab2 = st.tabs(["PREDICTION ENGINE", "HISTORICAL DASHBOARD"])
+tab1, tab2, tab3 = st.tabs(["PREDICTION ENGINE", "HISTORICAL DASHBOARD", "DATASET EXPLORER"])
 
 with tab1:
     left_column, right_column = st.columns([2.5, 1.5], gap="large")
@@ -316,3 +316,40 @@ with tab2:
         fig4.update_xaxes(showgrid=False, linecolor='black', title='')
         fig4.update_yaxes(showgrid=False, linecolor='black', title='', ticksuffix='%')
         st.plotly_chart(fig4, use_container_width=True)
+
+with tab3:
+    st.markdown("### IBM TELCO CUSTOMER CHURN DATASET")
+    st.markdown("""
+    This application is powered by the **IBM Telco Customer Churn Dataset**, a publicly available benchmark dataset heavily utilized for enterprise customer retention analysis and predictive modeling.
+    
+    * 👉 **Official Kaggle Repository:** [IBM Telco Customer Churn](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)
+    * 📊 **Loaded Records:** 7,032 validated customer profiles (missing charges cleaned)
+    * 🔍 **Usage:** Scroll and sort through the interactive table below to audit raw features, or export the data directly.
+    """)
+    
+    st.write("")
+    
+    col_f1, col_f2, col_f3 = st.columns([1, 1, 2])
+    with col_f1:
+        churn_filter = st.selectbox("Filter by Churn Status", ["All Customers", "Churned (Yes)", "Retained (No)"], key="dataset_filter")
+        
+    filtered_df = df_raw.copy()
+    if churn_filter == "Churned (Yes)":
+        filtered_df = filtered_df[filtered_df['Churn'] == 'Yes']
+    elif churn_filter == "Retained (No)":
+        filtered_df = filtered_df[filtered_df['Churn'] == 'No']
+        
+    st.write(f"Displaying **{len(filtered_df):,}** records:")
+    st.dataframe(filtered_df, use_container_width=True, height=450)
+    
+    st.write("")
+    dl_c1, dl_c2, dl_c3 = st.columns([1, 1, 2])
+    with dl_c1:
+        csv_export = df_raw.to_csv(index=False).encode('utf-8')
+        st.download_button(
+            label="DOWNLOAD DATASET (CSV)",
+            data=csv_export,
+            file_name="telco_customer_churn_clean.csv",
+            mime="text/csv",
+            use_container_width=True
+        )
