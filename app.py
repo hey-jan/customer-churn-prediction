@@ -26,6 +26,14 @@ st.markdown("""
         margin-top: 0;
         padding-top: 0;
     }
+    a {
+        color: #000000 !important;
+        text-decoration: underline !important;
+        font-weight: 600 !important;
+    }
+    a:hover {
+        color: #555555 !important;
+    }
     hr {
         border-top: 1px solid #000000;
     }
@@ -131,6 +139,12 @@ st.markdown("""
     }
     .stNumberInput div[data-baseweb="input"] {
         border: none !important;
+    }
+    div[data-testid="stDataFrame"] th, th {
+        background-color: #000000 !important;
+        color: #FFFFFF !important;
+        font-weight: 700 !important;
+        border: 1px solid #333333 !important;
     }
     .block-container {
         padding-top: 1rem !important;
@@ -340,7 +354,16 @@ with tab3:
         filtered_df = filtered_df[filtered_df['Churn'] == 'No']
         
     st.write(f"Displaying **{len(filtered_df):,}** records:")
-    st.dataframe(filtered_df, use_container_width=True, height=450)
+    styled_df = filtered_df.style.set_table_styles([
+        {'selector': 'th', 'props': [
+            ('background-color', '#000000'),
+            ('color', '#FFFFFF'),
+            ('font-weight', '700'),
+            ('border', '1px solid #333333'),
+            ('text-transform', 'uppercase')
+        ]}
+    ])
+    st.dataframe(styled_df, use_container_width=True, height=450)
     
     st.write("")
     dl_c1, dl_c2, dl_c3 = st.columns([1, 1, 2])
